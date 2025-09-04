@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio – Futuristik Putih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#ffffff;           /* tema putih */
+      --text:#0f172a;         /* slate-900 */
+      --muted:#64748b;        /* slate-500 */
+      --line:#e2e8f0;         /* slate-200 */
+      --accent:#00aaff;       /* neon biru */
+      --accent-2:#66ffd1;     /* neon hijau kebiruan */
+      --accent-3:#ff00ff;     /* neon pink */
+      --shadow:0 10px 30px rgba(0,170,255,.15);
+      --shadow-glow:0 0 20px rgba(0,170,255,.4);
+      --radius:22px;
+      --maxw:1200px;
+      
+      /* Transisi untuk perubahan mode */
+      --transition: all 0.3s ease;
+    }
+
+    /* Mode Gelap */
+    [data-theme="dark"] {
+      --bg: #0f172a;          /* slate-900 */
+      --text: #f1f5f9;        /* slate-100 */
+      --muted: #94a3b8;       /* slate-400 */
+      --line: #334155;        /* slate-700 */
+      --shadow: 0 10px 30px rgba(0, 170, 255, 0.1);
+      --shadow-glow: 0 0 20px rgba(0, 170, 255, 0.3);
+    }
+    
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text); background:var(--bg); line-height:1.6; overflow-x:hidden;
+      transition: var(--transition);
+    }
+
+    /* ====== GLOBAL DECOS: soft lightning / glow film ====== */
+    .glow-bg{
+      position:fixed; inset:-20vmax; z-index:-2; pointer-events:none;
+      background:
+        radial-gradient(35vmax 35vmax at 15% 20%, rgba(0,170,255,.18), transparent 70%),
+        radial-gradient(40vmax 40vmax at 80% 10%, rgba(102,255,209,.18), transparent 70%),
+        radial-gradient(30vmax 30vmax at 85% 75%, rgba(0,170,255,.14), transparent 70%),
+        radial-gradient(45vmax 45vmax at 10% 80%, rgba(102,255,209,.14), transparent 70%);
+      filter:saturate(120%) blur(20px);
+      animation:floatGlow 18s ease-in-out infinite alternate;
+    }
+    
+    [data-theme="dark"] .glow-bg {
+      background:
+        radial-gradient(35vmax 35vmax at 15% 20%, rgba(0,170,255,.12), transparent 70%),
+        radial-gradient(40vmax 40vmax at 80% 10%, rgba(102,255,209,.12), transparent 70%),
+        radial-gradient(30vmax 30vmax at 85% 75%, rgba(0,170,255,.08), transparent 70%),
+        radial-gradient(45vmax 45vmax at 10% 80%, rgba(102,255,209,.08), transparent 70%);
+    }
+    
+    @keyframes floatGlow{from{transform:translateY(-2%) scale(1.02)} to{transform:translateY(2%) scale(1)}}
+
+    /* Subtle electric lines using masks (lightning vibe) */
+    .electric-overlay{
+      position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.6;
+      background:
+        repeating-linear-gradient( -12deg, rgba(0,170,255,.08) 0 2px, transparent 2px 16px ),
+        repeating-linear-gradient(  22deg, rgba(102,255,209,.07) 0 2px, transparent 2px 18px );
+      mask-image:radial-gradient(80% 80% at 50% 45%, #000 55%, transparent 100%);
+    }
+    
+    [data-theme="dark"] .electric-overlay {
+      opacity: .3;
+    }
+
+    /* Lightning effect */
+    .lightning {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.2;
+      background: linear-gradient(to bottom, 
+        transparent 0%, 
+        rgba(102, 255, 209, 0.1) 40%, 
+        rgba(0, 170, 255, 0.2) 50%, 
+        rgba(102, 255, 209, 0.1) 60%, 
+        transparent 100%);
+      animation: lightning 8s linear infinite;
+    }
+    
+    [data-theme="dark"] .lightning {
+      opacity: 0.1;
+    }
+    
+    @keyframes lightning {
+      0% { opacity: 0; }
+      2% { opacity: 0.2; }
+      4% { opacity: 0; }
+      46% { opacity: 0; }
+      48% { opacity: 0.1; }
+      50% { opacity: 0; }
+      96% { opacity: 0; }
+      98% { opacity: 0.15; }
+      100% { opacity: 0; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 170, 255, 0.5);
+      animation: float 15s infinite ease-in-out;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-20px) translateX(10px); }
+      50% { transform: translateY(-40px) translateX(-10px); }
+      75% { transform: translateY(-20px) translateX(10px); }
+    }
+
+    /* ====== LAYOUT ====== */
+    .container{max-width:var(--maxw); margin-inline:auto; padding-inline:24px}
+    header.site{
+      position:sticky; top:0; z-index:10; backdrop-filter:saturate(150%) blur(10px);
+      border-bottom:1px solid var(--line); background:rgba(255,255,255,.7);
+      transition: var(--transition);
+    }
+    
+    [data-theme="dark"] header.site {
+      background: rgba(15, 23, 42, 0.7);
+    }
+    
+    header.site.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    [data-theme="dark"] header.site.scrolled {
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand .logo{
+      width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 0 18px rgba(0,170,255,.75), 0 0 36px rgba(102,255,209,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .brand .logo::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(to bottom right, 
+        rgba(255,255,255,0.2), 
+        rgba(255,255,255,0) 50%);
+      transform: rotate(30deg);
+    }
+    
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{position:relative; text-decoration:none; color:var(--text); font-weight:500; transition: var(--transition);}
+    .menu a::after{content:""; position:absolute; left:0; right:100%; bottom:-6px; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:all .3s}
+    .menu a:hover::after{right:0}
+    .menu a:hover {
+      text-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+    }
+    
+    .cta{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:999px; border:1px solid var(--line);
+      background:var(--bg); box-shadow:var(--shadow); text-decoration:none; color:var(--text); font-weight:600; transition:var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.5s ease;
+    }
+    
+    .cta:hover::before {
+      left: 100%;
+    }
+    
+    .cta:hover{transform:translateY(-2px); box-shadow:0 12px 35px rgba(0,170,255,.25)}
+
+    /* Toggle Mode Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 170, 255, 0.3);
+    }
+    
+    .theme-toggle .fa-sun {
+      display: none;
+    }
+    
+    [data-theme="dark"] .theme-toggle .fa-moon {
+      display: none;
+    }
+    
+    [data-theme="dark"] .theme-toggle .fa-sun {
+      display: block;
+    }
+
+    /* Mobile nav - PERBAIKAN UTAMA */
+    .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; position: relative; z-index: 20;}
+    .burger span{width:26px; height:2px; background:var(--text); transition: var(--transition);}
+    
+    .burger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .burger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* ====== HERO ====== */
+    .hero{padding:80px 0 40px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:center}
+    .eyebrow{display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; letter-spacing:.5px; text-transform:uppercase; color:#0b3751;
+      background:rgba(0,170,255,.12); border:1px solid rgba(0,170,255,.25); box-shadow:inset 0 0 12px rgba(0,170,255,.25);
+      animation: pulse 2s infinite;
+    }
+    
+    [data-theme="dark"] .eyebrow {
+      color: #e0f2fe;
+      background: rgba(0, 170, 255, 0.15);
+      border: 1px solid rgba(0, 170, 255, 0.3);
+      box-shadow: inset 0 0 12px rgba(0, 170, 255, 0.2);
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: inset 0 0 12px rgba(0,170,255,.25), 0 0 0 0 rgba(0,170,255,0.4); }
+      70% { box-shadow: inset 0 0 12px rgba(0,170,255,.25), 0 0 0 10px rgba(0,170,255,0); }
+      100% { box-shadow: inset 0 0 12px rgba(0,170,255,.25), 0 0 0 0 rgba(0,170,255,0); }
+    }
+    
+    h1{font-size:clamp(28px,5vw,52px); line-height:1.15; margin:14px 0}
+    .subtitle{color:var(--muted); font-size:clamp(14px,2vw,18px)}
+    .actions{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#001018; box-shadow:0 8px 30px rgba(0,170,255,.4)}
+    .btn-ghost{background:var(--bg)}
+
+    .stats{display:flex; gap:18px; margin-top:24px; flex-wrap:wrap}
+    .stat{
+      padding:12px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--line); box-shadow:var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .stat:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,170,255,.25);
+    }
+    
+    .stat b{font-size:20px}
+
+    /* PERBAIKAN: Tempat foto menggantikan gambar listrik */
+    .hero-art{
+      position:relative; aspect-ratio:1; border-radius:24px; background:var(--bg); border:1px solid var(--line);
+      box-shadow:0 0 35px rgba(0,170,255,.2), inset 0 0 25px rgba(102,255,209,.15);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    
+    .profile-photo {
+      width: 80%;
+      height: 80%;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 0 25px rgba(0, 170, 255, 0.3);
+      border: 3px solid var(--bg);
+      background-image: url('images/1.jpeg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      padding: 20px;
+      transition: var(--transition);
+    }
+    
+    .profile-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .profile-placeholder i {
+      font-size: 40px;
+      color: var(--accent);
+    }
+
+    /* ====== SECTIONS ====== */
+    section{padding:64px 0; position:relative}
+    .section-title{font-size:28px; margin:0 0 10px; position: relative; display: inline-block;}
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 3px;
+    }
+    
+    .section-sub{color:var(--muted); margin-bottom:28px}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 0;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+      transition: all 0.5s ease;
+    }
+    
+    .card:hover::before {
+      height: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,170,255,.25);
+    }
+    
+    .list{display:grid; gap:10px}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
+    .skill{padding:18px}
+    .skill h4{margin:0 0 8px}
+    .bar{height:10px; border-radius:999px; background:var(--line); overflow:hidden; border:1px solid var(--line); position: relative;}
+    .bar > span{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); box-shadow:0 0 18px rgba(0,170,255,.45);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bar > span::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background-image: linear-gradient(
+        -45deg, 
+        rgba(255, 255, 255, 0.2) 25%, 
+        transparent 25%, 
+        transparent 50%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        rgba(255, 255, 255, 0.2) 75%, 
+        transparent 75%, 
+        transparent
+      );
+      z-index: 1;
+      background-size: 20px 20px;
+      animation: move 1s linear infinite;
+      overflow: hidden;
+    }
+    
+    @keyframes move {
+      0% { background-position: 0 0; }
+      100% { background-position: 20px 20px; }
+    }
+
+    /* Projects */
+    .projects{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px}
+    .project{position:relative; overflow:hidden}
+    .thumb{
+      aspect-ratio:16/10; border-radius:18px; background:linear-gradient(135deg,var(--bg),var(--line)); border:1px solid var(--line); 
+      display:grid; place-items:center; font-weight:600;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb[aria-label="Buka Proyek 1"] {
+            background-image: url('images/Figma.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+    .thumb[aria-label="Buka Proyek 2"] {
+        background-image: url('images/T.png');
+        background-size: cover;
+    }
+    
+    .thumb[aria-label="Buka Proyek 3"] {
+        background-image: url('images/1.png');
+        background-size: cover;
+        background-position: center;
+    }
+    
+    .thumb::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(45deg) translate(-20%, -100%);
+      transition: all 0.8s ease;
+    }
+    
+    .project:hover .thumb::before {
+      transform: rotate(45deg) translate(20%, 100%);
+    }
+    
+    .project:hover .thumb{
+      box-shadow:0 18px 60px rgba(0,170,255,.25);
+      transform: translateY(-5px);
+    }
+    
+    .project .meta{margin-top:12px}
+    .tag{display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(0,170,255,.1); border:1px solid rgba(0,170,255,.25); margin-right:6px;
+      transition: var(--transition);
+    }
+    
+    .tag:hover {
+      background: rgba(0,170,255,.2);
+      transform: translateY(-2px);
+    }
+
+    /* Experience (timeline) */
+    .timeline{display:grid; gap:16px}
+    .t{display:grid; grid-template-columns:140px 1fr; gap:14px; align-items:start}
+    .t .when{font-weight:600; color:var(--accent)}
+    .t .dot{
+      width:12px; height:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-radius:50%; 
+      box-shadow:0 0 12px rgba(0,170,255,.9);
+      position: relative;
+    }
+    
+    .t .dot::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+      animation: pulse-dot 2s infinite;
+      z-index: -1;
+    }
+    
+    @keyframes pulse-dot {
+      0% { transform: scale(1); opacity: 0.8; }
+      70% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* Testimonials */
+    .testi{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+    .quote{position:relative}
+    .quote:before{content:"\201C"; position:absolute; top:-28px; left:-6px; font-size:60px; line-height:0; color:rgba(0,170,255,.35)}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    input,textarea{padding:12px 14px; border-radius:14px; border:1px solid var(--line); font:inherit; background:var(--bg); color:var(--text); transition: var(--transition);}
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.1);
+    }
+    
+    textarea{min-height:120px}
+    button[type=submit]{cursor:pointer}
+
+    footer{padding:34px 0; border-top:1px solid var(--line); color:var(--muted); text-align:center; transition: var(--transition);}
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0, 170, 255, 0.5);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 100;
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 170, 255, 0.7);
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px){
+      .hero-grid{gap:28px}
+      .about{gap:22px}
+    }
+    
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; gap:24px}
+      .about{grid-template-columns:1fr}
+      
+      /* PERBAIKAN MENU MOBILE */
+      .nav {
+        position: relative;
+        flex-wrap: wrap;
+      }
+      
+      .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px;
+        margin-top: 14px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+      
+      .menu.open {
+        display: flex;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .menu a {
+        padding: 12px 0;
+        width: 100%;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      
+      .menu a::after {
+        left: 25%;
+        right: 25%;
+      }
+      
+      .burger {
+        display: flex;
+        order: 2;
+      }
+      
+      .cta.hubungi {
+        display: none;
+      }
+      
+      /* PERBAIKAN: Hapus duplikasi tombol Hubungi Saya di mobile */
+      .cta.hubungi.mobile {
+        display: none;
+      }
+      
+      .stats {
+        justify-content: center;
+      }
+      
+      .theme-toggle {
+        order: 2;
+        margin-left: auto;
+        margin-right: 10px;
+      }
+    }
+    
+    @media (max-width: 600px){
+      .hero{padding:60px 0 30px}
+      section{padding:48px 0}
+      .actions {
+        justify-content: center;
+      }
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+      .stat {
+        width: 100%;
+        text-align: center;
+      }
+      .t {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .t .when {
+        margin-bottom: 8px;
+      }
+      
+      /* Perbaikan tambahan untuk mobile */
+      .container {
+        padding-inline: 16px;
+      }
+      
+      .nav {
+        padding: 10px 0;
+      }
+      
+      .brand span {
+        font-size: 18px;
+      }
+      
+      /* Perbaikan untuk tempat foto di mobile */
+      .hero-art {
+        height: 300px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <div class="electric-overlay"></div>
+  <div class="lightning"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- ====== HEADER ====== -->
+  <header class="site" id="header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <i class="fas fa-bolt" style="color: white; font-size: 16px;"></i>
+        </div>
+        <span>Portfolio</span>
+      </div>
+      <nav class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang</a>
+        <a href="#skills">Skill</a>
+        <a href="#projects">Proyek</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#contact">Kontak</a>
+        <!-- PERBAIKAN: Hapus duplikasi tombol Hubungi Saya -->
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+      </button>
+      <div class="burger" id="burger" aria-label="Buka menu" aria-controls="menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </div>
+      <a class="cta hubungi" href="#contact">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <main id="home" class="container hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Tersedia untuk proyek freelance</span>
+        <h1>Halo, saya <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Tristan Yehezkiel</span> —
+          Frontend Developer yang senang bikin antarmuka <em>clean</em> & futuristik.
+        </h1>
+        <p class="subtitle">Fokus pada performa, aksesibilitas, dan detail visual (glow, micro‑interactions). Saya bantu brand tampil modern dan ramah pengguna.</p>
+        <div class="actions">
+          <a class="cta btn-primary" href="#projects">Lihat Proyek</a>
+          <a class="cta btn-ghost" href="#contact">Kirim Pesan</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2+</b> tahun pengalaman</div>
+          <div class="stat"><b>20</b> proyek selesai</div>
+          <div class="stat"><b>~98%</b> kepuasan klien</div>
+        </div>
+      </div>
+      <!-- PERBAIKAN: Ganti gambar listrik dengan tempat foto -->
+      <div class="hero-art">
+        <div class="profile-photo">
+          <div class="profile-placeholder">
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about">
+    <div class="container about">
+      <div class="card">
+        <h2 class="section-title">Tentang Saya</h2>
+        <p class="section-sub">Saya adalah siswa kelas XII RPL di SMK Telkom 1 Medan. 
+                              Meskipun jurusan ini bukan minat utama saya, saya tetap
+                              berusaha belajar dan menyelesaikan setiap tantangan dengan tekun.</p>
+        <div class="list">
+          <div>• Spesialis: HTML/CSS, Figma</div>
+          <div>• Nilai: aksesibilitas, performa, dan desain rapi (pixel‑perfect)</div>
+          <div>• Minat: visual design, data visualisasi, dan teknikal analisis</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Highlight</h3>
+        <ul>
+          <li>Buat dashboard visualisasi data untuk latihan teknikal analisis</li>
+          <li>Rancang prototipe website interaktif menggunakan Figma & CSS</li>
+          <li>Mempelajari dan mengimplementasikan micro-interaksi untuk UX yang lebih menarik</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SKILLS ====== -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skill</h2>
+      <p class="section-sub">Teknologi yang paling sering saya pakai dalam proyek harian.</p>
+      <div class="skills">
+        <div class="card skill"><h4>HTML/CSS</h4><div class="bar"><span style="width:82%"></span></div></div>
+        <div class="card skill"><h4>Unity</h4><div class="bar"><span style="width:65%"></span></div></div>
+        <div class="card skill"><h4>Blender</h4><div class="bar"><span style="width:75%"></span></div></div>
+        <div class="card skill"><h4>Figma</h4><div class="bar"><span style="width:80%"></span></div></div>
+        <div class="card skill"><h4>Flutter</h4><div class="bar"><span style="width:80%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Proyek</h2>
+      <p class="section-sub">Berikut adalah beberapa proyek dan studi kasus yang telah saya kerjakan.</p>
+      <div class="projects">
+        <article class="card project">
+          <a class="thumb" href="https://www.figma.com/design/xXKKisAnxJ8i4qcAJ3ejMn/Tristan-Yehezkiel?node-id=0-1&t=9jM2NxLgGpxsIaup-1" target="_blank" aria-label="Buka Proyek 1"></a>
+          <div class="meta">
+            <span class="tag">Figma</span><span class="tag">UI/UX</span>
+            <h4>Library App UI Design</h4>
+            <p class="subtitle">Desain aplikasi perpustakaan dengan fokus pada kemudahan pencarian buku, tampilan bersih, dan navigasi sederhana.</p>
+          </div>
+        </article>
+        <article class="card project">
+          <a class="thumb" href="https://id.tradingview.com/chart/dJt7HUze/?symbol=BITSTAMP%3ABTCUSD" target="_blank" aria-label="Buka Proyek 2"></a>
+          <div class="meta">
+            <span class="tag">TradingView</span><span class="tag">Technical Analysis</span>
+            <h4>Studi Kasus: Breakout & Retest BTC/USDT</h4>
+            <p class="subtitle">Penandaan level S/R, MA & Trend Line, plus catatan setup dan pelajaran yang didapat.</p>
+          </div>
+        </article>
+        <article class="card project">
+          <a class="thumb" href="login/index.html" target="_blank" aria-label="Buka Proyek 3"></a>
+          <div class="meta">
+            <span class="tag">HTML</span><span class="tag">CSS</span>
+            <h4>Login Page Design</h4>
+            <p class="subtitle">Desain halaman login bertema malam dengan ilustrasi hutan, fokus pada estetika visual dan pengalaman pengguna yang sederhana.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== EXPERIENCE ====== -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Pengalaman</h2>
+      <p class="section-sub">Ringkas namun jelas, focus ke dampak.</p>
+      <div class="timeline">
+        <div class="card t">
+          <div class="when">2025 – Sekarang</div>
+          <div>
+            <div class="dot" aria-hidden="true"></div>
+            <h4>Independent Project · Trading & Web Analysis</h4>
+            <p class="subtitle">Studi kasus analisis pasar (S/R, MA, trend line) dan membangun dashboard visualisasi data sederhana untuk latihan trading.</p>
+          </div>
+        </div>
+        <div class="card t">
+          <div class="when">2023 – 2024</div>
+          <div>
+            <div class="dot" aria-hidden="true"></div>
+            <h4>Web Developer · Ekskul Web Dev</h4>
+            <p class="subtitle">Aktif dalam ekstrakurikuler pengembangan web. Membuat desain login page, landing page, serta belajar HTML & CSS dasar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Insight Selama Proses</h2>
+      <div class="testi">
+        <div class="card quote">
+          <p>“Dia sering bantu jelasin materi pas kelas Web Dev, bikin ngerti cepet.”</p>
+          <p class="subtitle">— Unknown</p>
+        </div>
+        <div class="card quote">
+          <p>“Kalau lagi bahas trading, enak ngobrol sama dia karena sabar ngejelasin."</p>
+          <p class="subtitle">— Unknown</p>
+        </div>
+        <div class="card quote">
+          <p>“Di trading, aku sadar disiplin lebih susah daripada teori.”</p>
+          <p class="subtitle">— Personal Notes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Kontak</h2>
+      <p class="section-sub">Ceritakan kebutuhanmu. Saya akan balas dalam 24 jam kerja.</p>
+      <div class="card">
+        <form action="https://formspree.io/f/movnnzpy" method="POST">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <input required type="text" name="nama" placeholder="Nama" />
+            <input required type="email" name="email" placeholder="Email" />
+          </div>
+          <input type="text" name="subjek" placeholder="Subjek" />
+          <textarea required name="pesan" placeholder="Ceritakan proyekmu..."></textarea>
+          <button class="cta btn-primary" type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+      <p style="margin-top:14px; color:var(--muted)">Atau email langsung: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=0ryotasensei0@gmail.com" target="_blank">0ryotasensei0@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Tristan Yehezkiel · Dibuat dengan ⚡ glow vibes</div>
+  </footer>
+
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger?.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      burger.classList.toggle('active');
+      const expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      
+      // Prevent body scrolling when menu is open
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    });
+    
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+    
+    // Create particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      
+      // Random properties
+      const size = Math.random() * 5 + 2;
+      const posX = Math.random() * 100;
+      const posY = Math.random() * 100;
+      const delay = Math.random() * 15;
+      const duration = Math.random() * 10 + 15;
+      
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${posX}%`;
+      particle.style.top = `${posY}%`;
+      particle.style.animationDelay = `${delay}s`;
+      particle.style.animationDuration = `${duration}s`;
+      
+      // Random color based on accent colors
+      const colors = [
+        'rgba(0, 170, 255, 0.6)',
+        'rgba(102, 255, 209, 0.6)',
+        'rgba(255, 0, 255, 0.4)'
+      ];
+      particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+      
+      particlesContainer.appendChild(particle);
+    }
+    
+    // Back to top button
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          // Close mobile menu if open
+          if (menu.classList.contains('open')) {
+            menu.classList.remove('open');
+            burger.classList.remove('active');
+            burger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+          
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Function untuk mengupload foto
+    function setupPhotoUpload() {
+      const profilePhoto = document.querySelector('.profile-photo');
+      
+      profilePhoto.addEventListener('click', function() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        
+        input.onchange = function(e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+              profilePhoto.innerHTML = '';
+              profilePhoto.style.backgroundImage = `url(${event.target.result})`;
+              profilePhoto.style.backgroundSize = 'cover';
+              profilePhoto.style.backgroundPosition = 'center';
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+        
+        input.click();
+      });
+    }
+    
+    // Dark mode toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    // Check for saved theme preference or use system preference
+    const currentTheme = localStorage.getItem('theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
+    
+    // Set the theme
+    if (currentTheme === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+    } else {
+      document.body.removeAttribute('data-theme');
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', () => {
+      let theme = 'light';
+      if (document.body.getAttribute('data-theme') !== 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        theme = 'dark';
+      } else {
+        document.body.removeAttribute('data-theme');
+        theme = 'light';
+      }
+      
+      // Save the theme preference
+      localStorage.setItem('theme', theme);
+    });
+    
+    // Jalankan fungsi setup photo upload setelah halaman dimuat
+    window.addEventListener('DOMContentLoaded', setupPhotoUpload);
+  </script>
+</body>
+</html>
